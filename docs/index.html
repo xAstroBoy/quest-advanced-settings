@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quest Advanced Settings</title>
+<meta name="description" content="OpenVR Advanced Settings for Meta Quest: height adjuster, play-space offset, space drag, fling, snap turn, plus a root system panel with RAM optimizer, app manager and battery health.">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { --bg:#0e1014; --card:#171a21; --line:#262b35; --fg:#e8eaed; --dim:#9aa0a8; --accent:#8a4dff; --accent2:#ffc83d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  a { color:#b693ff; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:64px 0 40px; background:radial-gradient(1200px 400px at 50% -100px, #3a1f8c55, transparent); }
+  .brand { display:flex; align-items:center; gap:18px; }
+  .brand img { width:72px; height:72px; border-radius:18px; }
+  h1 { font-size:clamp(28px,5vw,44px); margin:0; line-height:1.15; }
+  .tag { color:var(--dim); margin:14px 0 26px; font-size:18px; max-width:720px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:11px 20px; border-radius:10px; text-decoration:none; font-weight:600; color:#fff; background:var(--accent); }
+  .btn.alt { background:transparent; border:1px solid var(--line); color:var(--fg); }
+  h2 { margin:48px 0 16px; font-size:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 18px 14px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--dim); font-size:15px; }
+  ol { padding-left:22px; } li { margin:6px 0; }
+  code { background:#1f2430; padding:2px 6px; border-radius:6px; font-size:14px; }
+  .note { border-left:3px solid var(--accent2); padding:4px 14px; color:var(--dim); }
+  footer { color:var(--dim); font-size:14px; padding:48px 0 40px; border-top:1px solid var(--line); margin-top:56px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="icon.svg" alt=""><h1>Quest Advanced Settings</h1></div>
+    <p class="tag">OpenVR Advanced Settings, made for Meta Quest — in every OpenXR game. Plus a root-powered control panel for everything the headset can do.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/xAstroBoy/quest-advanced-settings/releases/latest">Download</a>
+      <a class="btn alt" href="https://github.com/xAstroBoy/quest-advanced-settings">Source code</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2>Play space, in every game</h2>
+  <div class="grid">
+    <div class="card"><h3>Height adjuster</h3><p>See your real height live, type the height you want to be, or step it 0.1 m at a time. Fix the floor by resting a controller on it.</p></div>
+    <div class="card"><h3>Offsets &amp; rotation</h3><p>Shift the play space sideways, forward or up, and rotate it — the classic coordinate shift.</p></div>
+    <div class="card"><h3>Space drag &amp; turn</h3><p>Grab the world with a button and pull yourself around or turn it, with your own bindings.</p></div>
+    <div class="card"><h3>Fling &amp; gravity</h3><p>Let go mid-drag and keep your momentum; friction and gravity bring you back down.</p></div>
+    <div class="card"><h3>Snap turn &amp; height toggle</h3><p>Fixed-angle turns and a sit / stand button on any controller input.</p></div>
+    <div class="card"><h3>Profiles &amp; statistics</h3><p>Five setting slots, and per-app distance moved, turns and hand speed.</p></div>
+  </div>
+
+  <h2>Video, audio, chaperone</h2>
+  <div class="grid">
+    <div class="card"><h3>Colour</h3><p>Brightness and red / green / blue gain, live in every running game.</p></div>
+    <div class="card"><h3>Performance</h3><p>Render size, refresh rate, foveation, CPU and GPU level.</p></div>
+    <div class="card"><h3>Audio</h3><p>Volume, microphone mute and push-to-talk on a controller button.</p></div>
+    <div class="card"><h3>Chaperone</h3><p>A warning beep when you get close to the boundary, and boundary pause.</p></div>
+  </div>
+
+  <h2>System control panel (root)</h2>
+  <div class="grid">
+    <div class="card"><h3>RAM optimizer</h3><p>Free memory now or automatically, stop chosen apps in the background, or block background apps altogether.</p></div>
+    <div class="card"><h3>App manager</h3><p>Every app, system ones included: stop, disable, clear cache or data.</p></div>
+    <div class="card"><h3>Battery health</h3><p>Real capacity against design, charge cycles, voltage, current, temperatures and charger wattage.</p></div>
+    <div class="card"><h3>Power</h3><p>Restart Quest Home or the system menu, reboot, recovery, bootloader, power off.</p></div>
+  </div>
+
+  <h2>Install</h2>
+  <ol>
+    <li>Root the headset with Magisk and install the <a href="https://github.com/JingMatrix/Vector">Vector</a> framework.</li>
+    <li>Install <code>QuestAdvancedSettings.apk</code> from <a href="https://github.com/xAstroBoy/quest-advanced-settings/releases/latest">Releases</a>.</li>
+    <li>In Vector, enable the module and tick Quest Home (<code>com.oculus.vrshell</code>) and the games you want it in.</li>
+    <li>Allow the app in Magisk when it asks for root.</li>
+    <li>Restart Quest Home; games pick it up at their next launch.</li>
+  </ol>
+  <p class="note">Works with OpenXR apps (Unity, Unreal, native). Quest Home itself is never moved, so its menus stay clickable. Apps on the old VrApi are not affected by the space settings.</p>
+
+  <h2>Related</h2>
+  <p><a href="https://xastroboy.github.io/vrshell-aio-patcher/">VrShell AIO</a> — Quest Home patcher and dock fixes &nbsp;·&nbsp; <a href="https://xastroboy.github.io/Quest-Home-Editor/">Quest Home Editor</a> — edit and port Quest home environments.</p>
+</main>
+<footer><div class="wrap">Open source under the MIT License. Not affiliated with Meta or Valve. Use on hardware you own.</div></footer>
+</body>
+</html>

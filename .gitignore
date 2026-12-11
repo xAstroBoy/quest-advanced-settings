@@ -1,0 +1,19 @@
+# build outputs
+out/
+obj/
+libs/
+*.apk
+*.apk.idsig
+*.idsig
+
+# signing keys
+keystore/
+*.keystore
+*.jks
+
+# editor / OS cruft
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
